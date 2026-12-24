@@ -1,4 +1,4 @@
-package com.abbaskhan.devicemonitor.core.protocol
+package com.abbaskhan.devicemonitor.protocol
 
 /**
  * Status codes our logic reacts to. The protocol list of codes is open, so

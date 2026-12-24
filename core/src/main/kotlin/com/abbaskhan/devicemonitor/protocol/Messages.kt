@@ -1,4 +1,4 @@
-package com.abbaskhan.devicemonitor.core.protocol
+package com.abbaskhan.devicemonitor.protocol
 
 /**
  * Importance of a status message. The protocol knows exactly these three levels.

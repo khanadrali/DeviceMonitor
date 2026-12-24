@@ -1,14 +1,5 @@
 package com.abbaskhan.devicemonitor.protocol
 
-import com.abbaskhan.devicemonitor.core.protocol.Broken
-import com.abbaskhan.devicemonitor.core.protocol.Commands
-import com.abbaskhan.devicemonitor.core.protocol.DataEvent
-import com.abbaskhan.devicemonitor.core.protocol.DeviceEndpoint
-import com.abbaskhan.devicemonitor.core.protocol.Discovery
-import com.abbaskhan.devicemonitor.core.protocol.Hello
-import com.abbaskhan.devicemonitor.core.protocol.LineParser
-import com.abbaskhan.devicemonitor.core.protocol.StatusEvent
-import com.abbaskhan.devicemonitor.core.protocol.StatusLevel
 import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertEquals

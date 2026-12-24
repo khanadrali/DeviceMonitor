@@ -1,4 +1,4 @@
-package com.abbaskhan.devicemonitor.core.protocol
+package com.abbaskhan.devicemonitor.protocol
 
 /** Builds the command lines the app sends to a device (each ends with a newline). */
 object Commands {

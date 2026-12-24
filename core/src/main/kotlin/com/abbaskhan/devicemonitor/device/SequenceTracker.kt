@@ -1,9 +1,9 @@
-package com.abbaskhan.devicemonitor.core.device
+package com.abbaskhan.devicemonitor.device
 
-import com.abbaskhan.devicemonitor.core.protocol.DeviceEvent
-import com.abbaskhan.devicemonitor.core.protocol.Hello
-import com.abbaskhan.devicemonitor.core.protocol.DeviceStatusCodes
-import com.abbaskhan.devicemonitor.core.protocol.StatusEvent
+import com.abbaskhan.devicemonitor.protocol.DeviceEvent
+import com.abbaskhan.devicemonitor.protocol.Hello
+import com.abbaskhan.devicemonitor.protocol.DeviceStatusCodes
+import com.abbaskhan.devicemonitor.protocol.StatusEvent
 
 /** Why events are missing for good. */
 enum class MissingReason {

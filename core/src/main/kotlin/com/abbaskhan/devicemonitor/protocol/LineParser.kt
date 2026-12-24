@@ -1,4 +1,4 @@
-package com.abbaskhan.devicemonitor.core.protocol
+package com.abbaskhan.devicemonitor.protocol
 
 /**
  * Strict parser for the device protocol. Pure functions, no I/O, never throws.

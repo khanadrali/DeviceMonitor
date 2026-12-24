@@ -1,20 +1,9 @@
 package com.abbaskhan.devicemonitor.device
 
-import com.abbaskhan.devicemonitor.core.device.MissingRange
-import com.abbaskhan.devicemonitor.core.device.MissingReason
-import com.abbaskhan.devicemonitor.core.device.PersistAction
-import com.abbaskhan.devicemonitor.core.device.RecordMissing
-import com.abbaskhan.devicemonitor.core.device.RecordRestart
-import com.abbaskhan.devicemonitor.core.device.Rejected
-import com.abbaskhan.devicemonitor.core.device.SendResend
-import com.abbaskhan.devicemonitor.core.device.SequenceTracker
-import com.abbaskhan.devicemonitor.core.device.Store
-import com.abbaskhan.devicemonitor.core.device.TrackerAction
-import com.abbaskhan.devicemonitor.core.device.TrackerStats
-import com.abbaskhan.devicemonitor.core.protocol.DataEvent
-import com.abbaskhan.devicemonitor.core.protocol.Hello
-import com.abbaskhan.devicemonitor.core.protocol.StatusEvent
-import com.abbaskhan.devicemonitor.core.protocol.StatusLevel
+import com.abbaskhan.devicemonitor.protocol.DataEvent
+import com.abbaskhan.devicemonitor.protocol.Hello
+import com.abbaskhan.devicemonitor.protocol.StatusEvent
+import com.abbaskhan.devicemonitor.protocol.StatusLevel
 import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertEquals
