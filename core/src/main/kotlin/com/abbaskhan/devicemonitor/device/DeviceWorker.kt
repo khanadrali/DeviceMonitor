@@ -63,7 +63,6 @@ class DeviceWorker(
     private var counters = DeviceCounters()
     private var currentValue: Double? = null
     private var lastProblem: String? = null // device issue
-    private val log = java.util.logging.Logger.getLogger("DeviceWorker")
 
     /** The current snapshot for the screens. Changes at most about every [Config.tickMs]. */
     private val _state =

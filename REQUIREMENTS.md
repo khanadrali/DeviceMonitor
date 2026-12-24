@@ -50,6 +50,8 @@ A desktop app for a lab technician who supervises up to 20 measurement devices d
   *Reason:* Without `boot` and `next` no event can be placed in the sequence.
 - **A-04** A device that refuses from the start is *connecting*, not a reconnect.  
   *Reason:* The reconnect counter should show real interruptions, not a device that was off at Start.
+- **A-21** A line longer than 1,000 characters counts as broken.  
+  *Reason:* The brief gives no limit. Without one, an endless line could fill the memory.
 
 **Sequence numbers**
 

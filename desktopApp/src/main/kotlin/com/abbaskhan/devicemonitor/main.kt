@@ -19,6 +19,7 @@ import com.abbaskhan.devicemonitor.storage.DeviceMonitorDatabase
 import com.abbaskhan.devicemonitor.storage.SqliteSessionStore
 import com.abbaskhan.devicemonitor.ui.DeviceDetailScreen
 import com.abbaskhan.devicemonitor.ui.OverviewScreen
+import com.abbaskhan.devicemonitor.ui.StartupErrorScreen
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -35,9 +36,15 @@ private fun databaseFile(): Path {
 }
 
 fun main() {
+    // Without storage nothing can be recorded, so the app shows the reason instead of the overview.
+    val db = try {
+        DeviceMonitorDatabase.open(databaseFile())
+    } catch (e: Exception) {
+        showStartupError(e.message ?: e::class.java.simpleName)
+        return
+    }
     // SupervisorJob: one failing coroutine must not cancel the others.
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
-    val db = DeviceMonitorDatabase.open(databaseFile()) // return database connection
     val controller = SessionController(
         discovery = TcpDeviceDiscovery("localhost", 7_000),
         deviceConnector = { TcpDeviceConnector("localhost", it.port) },
@@ -62,6 +69,17 @@ fun main() {
         ) {
             App(controller)
         }
+    }
+}
+
+/** Opens a window that only shows why the storage could not be opened. Returns when the user closes it. */
+private fun showStartupError(reason: String) = application {
+    Window(
+        onCloseRequest = ::exitApplication,
+        title = "Device Monitor",
+        state = rememberWindowState(width = 700.dp, height = 300.dp),
+    ) {
+        MaterialTheme { StartupErrorScreen(reason, onClose = ::exitApplication) }
     }
 }
 
