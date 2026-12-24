@@ -22,6 +22,7 @@ import kotlin.time.Duration.Companion.milliseconds
 private class ScriptedConnection : DeviceConnection {
     private val incoming = Channel<String>(Channel.UNLIMITED)
     val sent = mutableListOf<String>()
+    var failOnSend = false
     var closedByApp = false
         private set
 
@@ -40,6 +41,7 @@ private class ScriptedConnection : DeviceConnection {
     }
 
     override suspend fun send(command: String) {
+        if (failOnSend) throw IOException("broken pipe")
         sent += command
     }
 
@@ -169,6 +171,28 @@ class DeviceWorkerTest {
         advanceTimeBy(50.milliseconds)
 
         assertEquals(listOf("RESEND;2;2\n"), conn.sent)
+    }
+
+    @Test
+    fun `an event is stored even if the connection breaks while requesting the gap before it`() = runTest {
+        // Seq 3 arrives while 2 is missing, and the connection breaks while RESEND is being sent.
+        val conn1 = ScriptedConnection().apply {
+            failOnSend = true
+            deliver(hello(), "D;1;100;50.0", "D;3;140;50.2")
+        }
+        // Nothing was confirmed, so the device sends everything again after the reconnect.
+        val conn2 = ScriptedConnection().apply {
+            deliver(hello(), "D;1;100;50.0", "D;2;120;50.1", "D;3;140;50.2")
+        }
+        val recorder = FakeRecorder()
+        val worker = newWorker(ScriptedConnector().apply { enqueue(conn1); enqueue(conn2) }, recorder)
+        backgroundScope.launch { worker.run() }
+
+        advanceTimeBy(1_000.milliseconds)
+
+        val stored = recorder.items.filterIsInstance<EventItem>().map { it.event.seq }
+        assertEquals(listOf(1L, 2L, 3L), stored.sorted()) // each exactly once
+        assertEquals(listOf("ACK;3\n"), conn2.sent) // the device may delete them only because all are stored
     }
 
     @Test

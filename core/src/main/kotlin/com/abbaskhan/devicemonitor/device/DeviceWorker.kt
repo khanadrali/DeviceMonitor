@@ -202,7 +202,9 @@ class DeviceWorker(
         actions: List<TrackerAction>,
         now: Long
     ) {
-        for (a in actions) {
+        // Record first, send last: the tracker already counts these events as handled, so if sending fails
+        // they would be ignored as duplicates after the reconnect and never stored (NFR-01).
+        for (a in actions.sortedBy { it is SendResend }) {
             when (a) {
                 is Store -> {
                     when (val e = a.event) {
